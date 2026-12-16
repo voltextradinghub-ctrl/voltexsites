@@ -1,0 +1,19 @@
+{
+    "bots": [
+        {
+            "name": "Martingale Bot",
+            "description": "Doubles the stake after each loss to recover losses with the next win. Resets to the initial stake after a win.",
+            "file": "martingale.xml"
+        },
+        {
+            "name": "D'Alembert Bot",
+            "description": "Raises the stake by one unit after a loss and lowers it by one unit after a win, for steadier stake changes.",
+            "file": "dalembert.xml"
+        },
+        {
+            "name": "Oscar's Grind Bot",
+            "description": "Aims for one unit of profit per session, increasing the stake only after wins to recover slowly from losses.",
+            "file": "oscars_grind.xml"
+        }
+    ]
+}

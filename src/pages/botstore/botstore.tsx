@@ -1,5 +1,4 @@
 import React from 'react';
-import classNames from 'classnames';
 import { observer } from 'mobx-react-lite';
 import { DBOT_TABS } from '@/constants/bot-contents';
 import { load, save_types } from '@/external/bot-skeleton';
@@ -32,24 +31,6 @@ export const BotStoreIcon = () => (
     </svg>
 );
 
-const UploadIcon = () => (
-    <svg
-        width='40'
-        height='40'
-        viewBox='0 0 24 24'
-        fill='none'
-        stroke='currentColor'
-        strokeWidth='1.5'
-        strokeLinecap='round'
-        strokeLinejoin='round'
-        aria-hidden='true'
-    >
-        <path d='M12 15V4' />
-        <path d='M7.5 8.5 12 4l4.5 4.5' />
-        <path d='M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15' />
-    </svg>
-);
-
 const isSafeBotFile = (file: string) => /^[\w\-. ]+\.xml$/i.test(file) && !file.includes('..');
 
 const BotStore = observer(() => {
@@ -61,8 +42,6 @@ const BotStore = observer(() => {
     const [list_error, setListError] = React.useState('');
     const [loading_bot, setLoadingBot] = React.useState<string | null>(null);
     const [status, setStatus] = React.useState<{ type: 'error' | 'info'; message: string } | null>(null);
-    const [is_dragging, setIsDragging] = React.useState(false);
-    const file_input_ref = React.useRef<HTMLInputElement>(null);
 
     React.useEffect(() => {
         let is_mounted = true;
@@ -114,34 +93,6 @@ const BotStore = observer(() => {
         return true;
     };
 
-    // The file is read locally in the browser and never sent to the server.
-    const handleLocalFile = (file?: File | null) => {
-        if (!file) return;
-        if (!/\.xml$/i.test(file.name)) {
-            setStatus({ type: 'error', message: localize('Please choose a bot file that ends in .xml') });
-            return;
-        }
-        const reader = new FileReader();
-        reader.onload = async e => {
-            const xml = String(e.target?.result ?? '');
-            await loadXmlIntoBuilder(xml, file.name.replace(/\.[^/.]+$/, ''));
-        };
-        reader.onerror = () => setStatus({ type: 'error', message: localize('Could not read that file.') });
-        reader.readAsText(file);
-    };
-
-    const onFileInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-        handleLocalFile(event.target.files?.[0]);
-        // Reset so picking the same file again still triggers a change.
-        event.target.value = '';
-    };
-
-    const onDrop = (event: React.DragEvent<HTMLDivElement>) => {
-        event.preventDefault();
-        setIsDragging(false);
-        handleLocalFile(event.dataTransfer.files?.[0]);
-    };
-
     const loadStoreBot = async (bot: TStoreBot) => {
         if (!isSafeBotFile(bot.file)) {
             setStatus({ type: 'error', message: localize('This bot file is not valid.') });
@@ -164,57 +115,15 @@ const BotStore = observer(() => {
         <div className='botstore'>
             <div className='botstore__inner'>
                 <section className='botstore__section'>
-                    <h2 className='botstore__title'>{localize('Upload & Trade My Bot')}</h2>
+                    <h2 className='botstore__title'>{localize('Official Store Bots')}</h2>
                     <p className='botstore__subtitle'>
-                        {localize(
-                            'Pick an .xml bot file from your phone or computer. It opens straight in the Bot Builder and is never uploaded to our servers.'
-                        )}
+                        {localize('Ready-made bots you can open in the Bot Builder with one tap.')}
                     </p>
-                    <div
-                        className={classNames('botstore__upload', { 'botstore__upload--dragging': is_dragging })}
-                        role='button'
-                        tabIndex={0}
-                        onClick={() => file_input_ref.current?.click()}
-                        onKeyDown={e => {
-                            if (e.key === 'Enter' || e.key === ' ') {
-                                e.preventDefault();
-                                file_input_ref.current?.click();
-                            }
-                        }}
-                        onDragOver={e => {
-                            e.preventDefault();
-                            setIsDragging(true);
-                        }}
-                        onDragLeave={() => setIsDragging(false)}
-                        onDrop={onDrop}
-                    >
-                        <span className='botstore__upload-icon'>
-                            <UploadIcon />
-                        </span>
-                        <span className='botstore__upload-text'>{localize('Tap to choose your bot file')}</span>
-                        <span className='botstore__upload-hint'>{localize('or drag and drop an .xml file here')}</span>
-                        <span className='botstore__button'>{localize('Choose .xml file')}</span>
-                        <input
-                            ref={file_input_ref}
-                            type='file'
-                            accept='.xml,text/xml,application/xml'
-                            className='botstore__file-input'
-                            onChange={onFileInputChange}
-                            onClick={e => e.stopPropagation()}
-                        />
-                    </div>
                     {status && (
                         <p className={`botstore__status botstore__status--${status.type}`} role='alert'>
                             {status.message}
                         </p>
                     )}
-                </section>
-
-                <section className='botstore__section'>
-                    <h2 className='botstore__title'>{localize('Official Store Bots')}</h2>
-                    <p className='botstore__subtitle'>
-                        {localize('Ready-made bots you can open in the Bot Builder with one tap.')}
-                    </p>
                     {is_list_loading && <p className='botstore__empty'>{localize('Loading bots...')}</p>}
                     {!is_list_loading && list_error && <p className='botstore__empty'>{list_error}</p>}
                     {!is_list_loading && !list_error && bots.length === 0 && (

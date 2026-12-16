@@ -34,57 +34,10 @@
         line-height: 1.5;
     }
 
-    &__upload {
-        position: relative;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 0.6rem;
-        padding: 3.2rem 1.6rem;
-        border: 2px dashed var(--border-normal);
-        border-radius: 1.2rem;
-        background: var(--general-main-1);
-        cursor: pointer;
-        text-align: center;
-        transition:
-            border-color 0.2s,
-            background 0.2s;
-
-        &:hover,
-        &:focus-visible,
-        &--dragging {
-            border-color: var(--brand-red-coral);
-            background: var(--general-hover);
-            outline: none;
-        }
-    }
-
-    &__upload-icon {
-        color: var(--brand-red-coral);
-        display: flex;
-    }
-
-    &__upload-text {
-        font-size: 1.6rem;
-        font-weight: 700;
-        color: var(--text-prominent);
-    }
-
-    &__upload-hint {
-        font-size: 1.3rem;
-        color: var(--text-less-prominent);
-    }
-
-    &__file-input {
-        display: none;
-    }
-
     &__button {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        margin-top: 0.8rem;
         min-height: 4rem;
         padding: 0 2rem;
         border: none;
@@ -107,12 +60,11 @@
 
         &--full {
             width: 100%;
-            margin-top: 0;
         }
     }
 
     &__status {
-        margin: 1.2rem 0 0;
+        margin: 0 0 1.6rem;
         font-size: 1.4rem;
 
         &--error {

@@ -14,6 +14,12 @@
             "name": "Oscar's Grind Bot",
             "description": "Aims for one unit of profit per session, increasing the stake only after wins to recover slowly from losses.",
             "file": "oscars_grind.xml"
+        },
+         {
+            "name": "TRUE CALLER V1✅",
+            "description": "Over One Strategy.",
+            "file": "oscars_grind.xml"
         }
     ]
+
 }
